@@ -1,0 +1,7 @@
+model,backend,checkpoint,error
+train_dinov3_seg_20261023_122837,dinov3_seg,/home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_dinov3_seg/20261023_122837/weights/best.pt,"ImportError: 
+AutoModel requires the PyTorch library but it was not found in your environment. Check out the instructions on the
+installation page: https://pytorch.org/get-started/locally/ and follow the ones that match your environment.
+Please note that you may need to restart your runtime after installation.
+"
+train_rfdetr_seg_20261020_133245,rfdetr_seg,/home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_rfdetr_seg/20261020_133245/checkpoint_best_ema.pth,ImportError: cannot import name 'BackboneConfigMixin' from 'transformers' (/home/isipiran/miniconda3/envs/dp_vasijas/lib/python3.10/site-packages/transformers/__init__.py)

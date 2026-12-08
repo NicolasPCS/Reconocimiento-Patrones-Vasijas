@@ -1,0 +1,25 @@
+data: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/data/no_color_crop_vessels_aug/data.yaml
+test_images: 71
+imgsz: 640
+confidence_threshold: 0.25
+inference_confidence_floor: 0.001
+nms_iou: 0.7
+size_bins_from_train_area_quantiles:
+  q33: 0.007036268245428801
+  q66: 0.037496890872716904
+models:
+- name: train_yolov11_det_100epochs_runs_20261015_165101_train
+  backend: yolo
+  weights: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_yolov11_det_100epochs/runs/20261015_165101/train/weights/best.pt
+- name: train_yolov11_det_500epochs_runs_20261015_202243_train
+  backend: yolo
+  weights: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_yolov11_det_500epochs/runs/20261015_202243/train/weights/best.pt
+- name: train_rtdetr_det_20261016_001842
+  backend: rtdetr
+  weights: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_rtdetr_det/20261016_001842/weights/best.pt
+- name: train_rtdetr_x_det_20261018_142043
+  backend: rtdetr
+  weights: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_rtdetr_x_det/20261018_142043/weights/best.pt
+- name: train_dinov3_det
+  backend: dinov3
+  weights: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_dinov3_det/20261016_124316/best.pt

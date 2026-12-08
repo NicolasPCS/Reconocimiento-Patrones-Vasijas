@@ -1,7 +1,7 @@
 import os
 from roboflow import Roboflow
 
-API_KEY = "kh3NBFIq3Skn4hhKu8OJ"
+API_KEY = "API_KEY"
 WORKSPACE = "vasijas"
 PROJECT = "ceramica-arica-6yubg"
 VERSION = 3

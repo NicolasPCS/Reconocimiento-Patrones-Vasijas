@@ -1,0 +1,43 @@
+data: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/data/no_color_crop_vessels_aug/data.yaml
+split: test
+test_images: 71
+confidence: 0.25
+mask_iou_threshold: 0.5
+view_grouping: filename prefix <artifact>_<A-Z>_...
+sam_protocol: SAM receives one ground-truth box per annotated instance; oracle localization,
+  not comparable to end-to-end detection.
+skipped_models:
+- model: train_dinov3_seg_20261023_122837
+  backend: dinov3_seg
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_dinov3_seg/20261023_122837/weights/best.pt
+  error: "ImportError: \nAutoModel requires the PyTorch library but it was not found\
+    \ in your environment. Check out the instructions on the\ninstallation page: https://pytorch.org/get-started/locally/\
+    \ and follow the ones that match your environment.\nPlease note that you may need\
+    \ to restart your runtime after installation.\n"
+- model: train_rfdetr_seg_20261020_133245
+  backend: rfdetr_seg
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_rfdetr_seg/20261020_133245/checkpoint_best_ema.pth
+  error: 'ImportError: cannot import name ''BackboneConfigMixin'' from ''transformers''
+    (/home/isipiran/miniconda3/envs/dp_vasijas/lib/python3.10/site-packages/transformers/__init__.py)'
+models:
+- name: train_yolov11_seg_20261020_120730
+  backend: yolo_seg
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_yolov11_seg/20261020_120730/train/weights/best.pt
+- name: train_maskrcnn_seg_20261023_124318
+  backend: maskrcnn
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_maskrcnn_seg/20261023_124318/weights/best.pt
+- name: train_dinov3_seg_20261023_122837
+  backend: dinov3_seg
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_dinov3_seg/20261023_122837/weights/best.pt
+- name: train_rfdetr_seg_20261020_133245
+  backend: rfdetr_seg
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_rfdetr_seg/20261020_133245/checkpoint_best_ema.pth
+- name: train_sam_mask_decoder_20261021_155056
+  backend: sam
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_sam_mask_decoder/20261021_155056/weights/best_mask_decoder.pt
+- name: train_sam_mask_decoder_20261025_155347_resume
+  backend: sam
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_sam_mask_decoder/20261025_155347_resume/weights/best_mask_decoder.pt
+- name: train_sam_mask_decoder_20261031_123232_resume
+  backend: sam
+  checkpoint: /home/isipiran/Reconocimiento-Patrones-Vasijas/v2/experiments/train_sam_mask_decoder/20261031_123232_resume/weights/best_mask_decoder.pt
